@@ -1,0 +1,37 @@
+<mvc:View controllerName="asanchez.employees.controller.Main"
+          xmlns:mvc="sap.ui.core.mvc"
+          xmlns="sap.m"
+          xmlns:core="sap.ui.core"
+          xmlns:f="sap.f"
+          displayBlock="true">
+
+    <Shell id ="shell">
+        <App id="app">
+            <Page showHeader="false">
+                <content>
+                    <f:FlexibleColumnLayout id="fcl" backgroundDesign="Solid" layout="{JSONLayout>/ActiveKey}">
+                        <f:beginColumnPages>
+                            <mvc:XMLView id="masterEmployee" viewName="asanchez.employees.view.MasterEmployee" ></mvc:XMLView>
+                        </f:beginColumnPages>
+                        <f:midColumnPages>
+                            <mvc:XMLView  id="detailEmployee" viewName="asanchez.employees.view.EmployeeDetails" ></mvc:XMLView>
+                        </f:midColumnPages>
+                        <f:endColumnPages>
+                            <Page>
+                            </Page>
+                        </f:endColumnPages>
+                    </f:FlexibleColumnLayout>
+                </content>
+                <footer>
+                    <Toolbar>
+                        <Label text="{i18n>layout}" class="sapUiSmallMargin"></Label>
+                        <Select items="{JSONLayout>/Layout}" selectedKey="{JSONLayout>/ActiveKey}">
+                            <core:Item key="{JSONLayout>Key}" text="{JSONLayout>Text}"></core:Item>
+                        </Select>
+                    </Toolbar>
+                </footer>
+            </Page>
+        </App>
+    </Shell>        
+        
+</mvc:View>

@@ -1,0 +1,23 @@
+{
+  "xsappname": "p_employees",
+  "tenant-mode": "dedicated",
+  "description": "Security profile of called application",
+  "scopes": [
+    {
+      "name": "uaa.user",
+      "description": "UAA"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "Token_Exchange",
+      "description": "UAA",
+      "scope-references": [
+        "uaa.user"
+      ]
+    }
+  ],
+  "oauth2-configuration": {
+    "redirect-uris": ["https://000dc38atrial-dev-p-employees-approuter.cfapps.us10-001.hana.ondemand.com/**"]
+  }
+}
